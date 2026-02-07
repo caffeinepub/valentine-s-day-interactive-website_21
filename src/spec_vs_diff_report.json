@@ -1,0 +1,25 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-03T10:52:27.040Z",
+  "summary": "REQ-1/REQ-2/REQ-3 appear implemented: a single GIRL_NAME constant was added and used in both the Valentine question heading and success screen copy, with the success meme image path preserved. However, the diff also modifies an explicitly immutable file (useInternetIdentity.ts), which is an unrequested/forbidden change per constraints.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Modified an explicitly immutable authentication hook file (frontend/src/hooks/useInternetIdentity.ts), despite the BuildRequest constraints stating it must not be changed and authentication behavior is a non-goal.",
+      "reason": "BuildRequest constraints explicitly prohibit modifying this path, and the personalization change does not require auth-related edits.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/ValentineQuestion.tsx",
+    "frontend/src/components/ValentineSuccess.tsx",
+    "frontend/src/constants/valentine.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "project_state.json"
+  ]
+}

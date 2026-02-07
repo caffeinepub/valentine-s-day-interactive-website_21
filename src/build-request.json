@@ -1,0 +1,78 @@
+{
+  "kind": "build_request",
+  "title": "Personalize Valentine prompt with girl's name (Hiya)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Update the Valentine prompt screen to include the girl's name \"Hiya\" in the main question heading (e.g., \"Hiya, will you be my Valentine?\"), ensuring the text remains readable and styled consistently with the existing romantic theme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-10"
+        ],
+        "quotes": [
+          "Add hiya name of the girl",
+          "Please add now"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On the initial screen, the main heading includes the name \"Hiya\".",
+        "All user-facing text remains in English.",
+        "The layout does not break on mobile/tablet widths (heading wraps gracefully if needed)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Update the success screen copy to include the girl's name \"Hiya\" in at least one prominent line (e.g., \"Good choice, Hiya ❤️\"), keeping the existing success layout, meme image, and animations intact.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-10"
+        ],
+        "quotes": [
+          "Add hiya name of the girl",
+          "Please add now"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After clicking \"Yes\", the success screen displays the name \"Hiya\" in the on-screen text.",
+        "The existing meme image at /assets/generated/valentine-success-meme.dim_400x400.png still renders and remains unchanged.",
+        "Floating hearts and existing animations continue to work as before."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Centralize the girl's name \"Hiya\" in a single frontend constant (so it is not duplicated across multiple components), and use that value wherever the name is displayed.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Add hiya name of the girl"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The name \"Hiya\" is defined once (single source of truth) and imported/used in the prompt and success components.",
+        "Changing the name in that one place updates all locations where the name appears."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (read-only).",
+    "Do not modify frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, or frontend/src/main.tsx (immutable paths).",
+    "Backend canister (Motoko) is not required for this personalization change."
+  ],
+  "nonGoals": [
+    "Adding a settings UI for changing the name at runtime",
+    "Adding or changing authentication behavior",
+    "Adding new backend storage or persistence for the name"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

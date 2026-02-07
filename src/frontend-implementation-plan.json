@@ -1,0 +1,64 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Personalize Valentine screens with girl's name (Hiya)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Include the girl's name \"Hiya\" in the main Valentine question heading while preserving the romantic theme and responsive readability.",
+      "acceptanceCriteria": [
+        "On the initial screen, the main heading includes the name \"Hiya\".",
+        "All user-facing text remains in English.",
+        "The layout does not break on mobile/tablet widths (heading wraps gracefully if needed)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ValentineQuestion.tsx",
+          "operation": "modify",
+          "description": "Update the main heading to interpolate the centralized girl name constant (e.g., \"Hiya, will you be my Valentine?\") and adjust heading typography/wrapping classes if needed to keep the text readable and responsive. Continue using the shadcn-ui Button component for consistent styling (verify the component's usage instructions before implementing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Include the girl's name \"Hiya\" in the success screen copy without changing the existing layout, meme image, or animations.",
+      "acceptanceCriteria": [
+        "After clicking \"Yes\", the success screen displays the name \"Hiya\" in the on-screen text.",
+        "The existing meme image at /assets/generated/valentine-success-meme.dim_400x400.png still renders and remains unchanged.",
+        "Floating hearts and existing animations continue to work as before."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ValentineSuccess.tsx",
+          "operation": "modify",
+          "description": "Update a prominent success line to include the centralized girl name constant (e.g., \"Good choice, Hiya ❤️\"), ensuring the existing image reference to /assets/generated/valentine-success-meme.dim_400x400.png remains unchanged and that existing animation-related class names remain intact."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Centralize the girl's name \"Hiya\" into a single frontend constant and reuse it wherever displayed.",
+      "acceptanceCriteria": [
+        "The name \"Hiya\" is defined once (single source of truth) and imported/used in the prompt and success components.",
+        "Changing the name in that one place updates all locations where the name appears."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/constants/valentine.ts",
+          "operation": "create",
+          "description": "Create a single source-of-truth exported constant for the girl's name (\"Hiya\") to be reused across Valentine UI components."
+        },
+        {
+          "path": "frontend/src/components/ValentineQuestion.tsx",
+          "operation": "modify",
+          "description": "Import and use the centralized girl name constant rather than hardcoding the name in the heading copy."
+        },
+        {
+          "path": "frontend/src/components/ValentineSuccess.tsx",
+          "operation": "modify",
+          "description": "Import and use the centralized girl name constant rather than hardcoding the name in the success copy."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "frontend/src/App.tsx": "Main application component that manages the state between the question and success screens, includes floating hearts background and footer with attribution.",
+  "frontend/src/components/ValentineQuestion.tsx": "Interactive question component that displays a personalized Valentine's Day question with \"Hiya\" in the heading, featuring \"Yes\" and \"No\" buttons where the \"No\" button playfully moves away on hover/touch.",
+  "frontend/src/components/ValentineSuccess.tsx": "Success screen component that displays the meme image and personalized celebration message including \"Hiya\" when user clicks \"Yes\".",
+  "frontend/src/components/FloatingHearts.tsx": "Decorative component that renders animated floating hearts in the background for romantic ambiance.",
+  "frontend/src/index.css": "Global styles with romantic pink and white OKLCH color system, custom animations for heartbeat, floating, and fade effects, plus romantic shadow utilities.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with romantic pink color tokens and serif font family for elegant typography.",
+  "frontend/src/hooks/useQueries.ts": "Empty file as no backend queries are needed for this purely frontend interactive experience.",
+  "frontend/src/constants/valentine.ts": "Single source of truth constant file that exports the girl's name \"Hiya\" for use across Valentine components."
+}

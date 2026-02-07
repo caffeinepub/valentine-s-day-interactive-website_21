@@ -1,0 +1,61 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-valentine-prompt-screen-to-include-the-girl-s-name-hiya-in-the-main-question-heading-e-g-hiya-will-you-be-my-valentine-ensuring-the-text-remains-readable-and-styled-consistently-with-the-existing-romantic-theme",
+      "featureTitle": "Update the Valentine prompt screen to include the girl's name \"Hiya\" in the main question heading (e.g., \"Hiya, will you be my Valentine?\"), ensuring the text remains readable and styled consistently with the existing romantic theme.",
+      "files": [
+        "frontend/src/components/ValentineQuestion.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-success-screen-copy-to-include-the-girl-s-name-hiya-in-at-least-one-prominent-line-e-g-good-choice-hiya-keeping-the-existing-success-layout-meme-image-and-animations-intact",
+      "featureTitle": "Update the success screen copy to include the girl's name \"Hiya\" in at least one prominent line (e.g., \"Good choice, Hiya ❤️\"), keeping the existing success layout, meme image, and animations intact.",
+      "files": [
+        "frontend/src/components/ValentineSuccess.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-centralize-the-girl-s-name-hiya-in-a-single-frontend-constant-so-it-is-not-duplicated-across-multiple-components-and-use-that-value-wherever-the-name-is-displayed",
+      "featureTitle": "Centralize the girl's name \"Hiya\" in a single frontend constant (so it is not duplicated across multiple components), and use that value wherever the name is displayed.",
+      "files": [
+        "frontend/src/components/ValentineQuestion.tsx",
+        "frontend/src/components/ValentineSuccess.tsx",
+        "frontend/src/constants/valentine.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A React + Tailwind frontend interactive Valentine’s Day website. The UI presents a playful “Will you be my Valentine?” prompt where the “No” button evades interaction, and clicking “Yes” transitions to a celebratory success screen with a meme image and animated hearts. The project includes infrastructure for Internet Identity (ICP) authentication and canister actor creation via TanStack React Query, although the bundled backend canister is currently empty and the main UI flow does not depend on backend calls.",
+  "existing_features": [
+    {
+      "id": "IF-1",
+      "title": "Valentine prompt screen with Yes/No choices",
+      "synonyms": [
+        "Question screen",
+        "ValentineQuestion view"
+      ],
+      "description": "Renders the main prompt “Will you be my Valentine?” with themed typography and heart iconography, presenting Yes and No buttons to drive the experience.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-2",
+      "title": "Evasive “No” button interaction",
+      "synonyms": [
+        "Shy No button",
+        "Moving No button"
+      ],
+      "description": "Prevents clicking “No” by moving the button to a random safe position within the container on mouse enter or touch start; uses absolute positioning after the first move.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-3",
+      "title": "Success screen after clicking Yes",
+      "synonyms": [
+        "ValentineSuccess view",
+        "Celebration screen"
+      ],
+      "description": "Transitions to a celebratory screen when the user clicks “Yes”, displaying animated hearts, congratulatory text, and a meme image asset.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-4",
+      "title": "Animated floating hearts background",
+      "synonyms": [
+        "FloatingHearts background",
+        "Ambient heart animation"
+      ],
+      "description": "Renders multiple heart icons that float upward with randomized size, opacity, delay, and duration to create a romantic ambient background effect.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-5",
+      "title": "Romantic Tailwind theme and custom animations",
+      "synonyms": [
+        "OKLCH theme tokens",
+        "Romantic styling system"
+      ],
+      "description": "Defines a romantic pink/white design system using CSS variables and Tailwind config extensions, plus custom animations (heartbeat, float-up, fade-in, fade-in-scale) and romantic shadow utilities.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-6",
+      "title": "Footer attribution",
+      "synonyms": [
+        "App footer",
+        "Credits footer"
+      ],
+      "description": "Displays a fixed-position footer with year attribution and an external link to caffeine.ai styled with the theme.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-7",
+      "title": "Internet Identity authentication context",
+      "synonyms": [
+        "II auth provider",
+        "InternetIdentityProvider"
+      ],
+      "description": "Provides a React context for ICP Internet Identity authentication: initializes AuthClient, loads stored identity, offers `login()` and `clear()` (logout), tracks login status flags, and exposes any login error.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-8",
+      "title": "ICP canister actor creation hook with identity awareness",
+      "synonyms": [
+        "useActor",
+        "Authenticated actor factory"
+      ],
+      "description": "Creates and caches an ICP backend actor using React Query. Returns an anonymous actor when unauthenticated and recreates the actor when the identity changes, invalidating/refetching other queries accordingly.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-9",
+      "title": "React Query client integration",
+      "synonyms": [
+        "TanStack Query setup",
+        "QueryClientProvider"
+      ],
+      "description": "Initializes and provides a global QueryClient to support query caching and hooks such as `useActor`.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-10",
+      "title": "Backend canister placeholder",
+      "synonyms": [
+        "Motoko actor stub",
+        "Empty backend"
+      ],
+      "description": "Includes a Motoko backend canister (`backend/main.mo`) with an empty `actor {}` definition, serving as a placeholder for future backend methods.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-valentine-prompt-screen-to-include-the-girl-s-name-hiya-in-the-main-question-heading-e-g-hiya-will-you-be-my-valentine-ensuring-the-text-remains-readable-and-styled-consistently-with-the-existing-romantic-theme",
+      "title": "Update the Valentine prompt screen to include the girl's name \"Hiya\" in the main question heading (e.g., \"Hiya, will you be my Valentine?\"), ensuring the text remains readable and styled consistently with the existing romantic theme.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-success-screen-copy-to-include-the-girl-s-name-hiya-in-at-least-one-prominent-line-e-g-good-choice-hiya-keeping-the-existing-success-layout-meme-image-and-animations-intact",
+      "title": "Update the success screen copy to include the girl's name \"Hiya\" in at least one prominent line (e.g., \"Good choice, Hiya ❤️\"), keeping the existing success layout, meme image, and animations intact.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-centralize-the-girl-s-name-hiya-in-a-single-frontend-constant-so-it-is-not-duplicated-across-multiple-components-and-use-that-value-wherever-the-name-is-displayed",
+      "title": "Centralize the girl's name \"Hiya\" in a single frontend constant (so it is not duplicated across multiple components), and use that value wherever the name is displayed.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Personalize the Valentine prompt/success message by adding the girlfriend’s name on the page (user requested adding the girl's name).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "architecturalNotes": [
+    "Frontend-only interactive experience (no functional backend calls); backend canister exists as a stub (Motoko actor with no methods).",
+    "React component composition for screens (question/success) and decorative background (floating hearts).",
+    "State-driven UI flow managed in App.tsx via local React state (showSuccess).",
+    "Tailwind CSS design system using CSS variables (OKLCH) for theming and dark mode via the `class` strategy; custom animations defined in CSS utilities.",
+    "TanStack React Query is set up globally (QueryClientProvider), and a `useActor` hook uses React Query to memoize/recreate an ICP canister actor when identity changes.",
+    "Internet Identity authentication implemented via a React Context provider (`InternetIdentityProvider`) wrapping the app and exposing identity + login/logout helpers.",
+    "ICP identity/session handling uses @dfinity/auth-client and @icp-sdk/core identity utilities (DelegationIdentity validation, TTL configuration)."
+  ],
+  "knownIssues": [
+    "Backend canister is empty (`backend/main.mo` defines an actor with no public methods), so any intended authenticated/backend functionality is not implemented.",
+    "`useInternetIdentity` initialization effect sets `loginStatus` to `'idle'` in a `finally` block even after an initialization error sets `'loginError'`, which can overwrite the error status and make `isLoginError` unreliable.",
+    "`DEFAULT_IDENTITY_PROVIDER` is read from `process.env.II_URL`; in typical Vite/modern frontend setups this should be `import.meta.env` (otherwise it may be undefined at runtime unless specifically polyfilled).",
+    "Potentially redundant/unused stylesheet: there is both `frontend/src/index.css` (romantic theme + animations) and `frontend/index.css` (default token set). Only `src/index.css` is imported by `src/main.tsx`, suggesting the root-level CSS may be leftover/confusing.",
+    "The evasive “No” button position is initialized from DOM measurements only once on mount; resizing the window/container after mount may yield incorrect bounds/positions.",
+    "`FloatingHearts` uses random values generated during render; if the component ever re-renders, heart positions/sizes will change abruptly (not an issue currently, but could be if parent re-renders frequently)."
+  ],
+  "isFixRequest": false,
+  "gameProjectType": "none",
+  "projectName": "Valentine's Day Interactive Website",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0,
+  "requiresBackendChanges": false,
+  "requiresFrontendChanges": true
+}
